@@ -1,0 +1,13 @@
+quote_app/
+├── app.py              # Основное приложение Flask
+├── models.py           # Модели данных (Quote, ViewCounter)
+├── database.py         # Инициализация базы данных
+├── requirements.txt    # Зависимости проекта
+├── instance/
+│   └── app.db         # База данных SQLite (создается автоматически)
+└── templates/
+    ├── base.html      # Базовый шаблон
+    ├── index.html     # Главная страница со случайной цитатой
+    ├── add_quote.html # Форма добавления новой цитаты
+    ├── top_quotes.html# Топ-10 популярных цитат
+    └── dashboard.html # Дашборд со статистикой

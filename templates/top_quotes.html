@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">10 самых популярных цитат</h2>
+
+<div class="row">
+    {% for quote in quotes %}
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <blockquote class="blockquote mb-2">
+                    <p>"{{ quote.text }}"</p>
+                    <footer class="blockquote-footer">{{ quote.source }}</footer>
+                </blockquote>
+                <div class="d-flex gap-3">
+                    <span class="text-success">👍 {{ quote.likes }}</span>
+                    <span class="text-danger">👎 {{ quote.dislikes }}</span>
+                    <span class="text-muted">Вес: {{ quote.weight }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <p>Цитат пока нет.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

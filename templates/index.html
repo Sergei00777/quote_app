@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>Случайная цитата</h3>
+                <small>Всего просмотров: {{ view_count }}</small>
+            </div>
+
+            {% if quote %}
+            <div class="card-body text-center">
+                <blockquote class="blockquote mb-4">
+                    <p>"{{ quote.text }}"</p>
+                    <footer class="blockquote-footer">{{ quote.source }}</footer>
+                </blockquote>
+
+                <div class="d-flex justify-content-center gap-3">
+                    <button class="btn btn-success like-btn" data-quote-id="{{ quote.id }}">
+                        👍 <span class="like-count">{{ quote.likes }}</span>
+                    </button>
+                    <button class="btn btn-danger dislike-btn" data-quote-id="{{ quote.id }}">
+                        👎 <span class="dislike-count">{{ quote.dislikes }}</span>
+                    </button>
+                </div>
+            </div>
+            {% else %}
+            <div class="card-body text-center">
+                <p>Цитат пока нет. <a href="{{ url_for('add_quote') }}">Добавьте первую!</a></p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="text-center mt-3">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Обновить</a>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.like-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const quoteId = this.dataset.quoteId;
+            fetch(`/like/${quoteId}`, {method: 'POST'})
+                .then(response => response.json())
+                .then(data => {
+                    this.querySelector('.like-count').textContent = data.likes;
+                    document.querySelector(`.dislike-btn[data-quote-id="${quoteId}"] .dislike-count`).textContent = data.dislikes;
+                });
+        });
+    });
+
+    document.querySelectorAll('.dislike-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const quoteId = this.dataset.quoteId;
+            fetch(`/dislike/${quoteId}`, {method: 'POST'})
+                .then(response => response.json())
+                .then(data => {
+                    this.querySelector('.dislike-count').textContent = data.dislikes;
+                    document.querySelector(`.like-btn[data-quote-id="${quoteId}"] .like-count`).textContent = data.likes;
+                });
+        });
+    });
+});
+</script>
+{% endblock %}
