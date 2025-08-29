@@ -102,4 +102,11 @@ def dashboard():
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    with app.app_context():
+        # Добавляем русские цитаты при первом запуске
+        if Quote.query.count() == 0:
+            add_russian_quotes()
+    # Замените эту строку:
+    # app.run(debug=True)
+    # На эту:
+    app.run(host='0.0.0.0', port=5000, debug=False)
